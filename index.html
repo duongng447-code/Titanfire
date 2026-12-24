@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>TitanFire AI</title>
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><img src="./favicon.svg" alt="">TitanFire</div>
+  <button id="new" class="primary">Cuộc trò chuyện mới</button>
+  <input id="search" type="search" placeholder="Tìm trong lịch sử" aria-label="Tìm lịch sử">
+  <nav id="list"></nav>
+  <button id="openSet">Cài đặt</button>
+</aside>
+<div id="shade"></div>
+<main>
+  <header>
+    <button id="menu">Menu</button>
+    <select id="mode" aria-label="Chế độ"></select>
+    <select id="prov" aria-label="Model"></select>
+    <span id="status">Chưa kiểm tra</span>
+  </header>
+  <section id="msgs" aria-live="polite"></section>
+  <footer>
+    <div id="chips"></div>
+    <div class="composer">
+      <button id="attach">Tệp</button>
+      <textarea id="input" rows="1" placeholder="Hỏi TitanFire…" aria-label="Tin nhắn"></textarea>
+      <button id="send" class="primary">Gửi</button>
+    </div>
+    <input id="file" type="file" multiple hidden accept=".txt,.md,.csv,.json,.js,.ts,.py,.java,.cpp,.c,.php,.html,.css,.sql">
+  </footer>
+</main>
+<dialog id="set">
+  <h2>Cài đặt</h2>
+  <label>Nhà cung cấp<select id="sProv"></select></label>
+  <label>Tên hiển thị<input id="pName"></label>
+  <label>API Base URL<input id="pBase" placeholder="https://ten-worker.workers.dev/v1"></label>
+  <label>Model ID<input id="pModel" list="models"></label><datalist id="models"></datalist>
+  <label>API Key hoặc mã truy cập Worker<input id="pKey" type="password" autocomplete="off"></label>
+  <p>Khóa chỉ giữ trong tab này. Nhập trực tiếp API Key vào trình duyệt có rủi ro; nên dùng Worker.</p>
+  <div class="row"><button id="pSave" class="primary">Lưu</button><button id="pTest">Kiểm tra kết nối</button><button id="pAdd">Thêm mới</button><button id="pKeyDel">Xóa khóa</button><button id="pDel">Xóa nhà cung cấp</button></div>
+  <label>Chỉ dẫn riêng cho AI<textarea id="custom" rows="3" placeholder="Ví dụ: trả lời ngắn gọn"></textarea></label>
+  <div class="row"><button id="theme">Đổi sáng/tối</button><button id="exp">Xuất lịch sử</button><button id="imp">Nhập lịch sử</button><button id="wipe">Xóa lịch sử</button></div>
+  <input id="impFile" type="file" accept=".json" hidden>
+  <p id="note" role="status"></p>
+  <button id="close">Đóng</button>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
